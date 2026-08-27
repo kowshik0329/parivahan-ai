@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+package-lock.json
+npm-debug.log*
+
+# Production / Builds
+dist/
+build/
+.tmp/
+*.tsbuildinfo
+
+# Secrets & Environment
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDEs & System files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Uploaded assets
+backend/uploads/*
+!backend/uploads/.gitkeep

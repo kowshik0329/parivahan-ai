@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - MONGO_URI=mongodb://kakumanukarteek:karteek500@ac-nj9210o-shard-00-00.dldj7nr.mongodb.net:27017,ac-nj9210o-shard-00-01.dldj7nr.mongodb.net:27017,ac-nj9210o-shard-00-02.dldj7nr.mongodb.net:27017/studentos?tls=true&replicaSet=atlas-tuyl59-shard-0&authSource=admin&retryWrites=true&w=majority
+      - JWT_SECRET=eseva_parivahan_jwt_secret_key_2026_xyz
+      - JWT_REFRESH_SECRET=eseva_parivahan_jwt_refresh_secret_key_2026_abc
+      - CLIENT_URL=http://localhost:5173
+      - NODE_ENV=production
+    volumes:
+      - backend_uploads:/app/uploads
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+volumes:
+  backend_uploads:

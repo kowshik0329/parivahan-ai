@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 transition-colors duration-300 font-sans antialiased;
+  }
+  
+  body.dark {
+    @apply bg-[#0b0f19] text-slate-100;
+  }
+
+  /* High Contrast Mode Styles */
+  body.high-contrast {
+    @apply bg-black text-yellow-300;
+  }
+  body.high-contrast a,
+  body.high-contrast button {
+    @apply text-yellow-300 border-yellow-300 underline;
+  }
+  body.high-contrast input,
+  body.high-contrast select,
+  body.high-contrast textarea {
+    @apply bg-black text-yellow-300 border-2 border-yellow-300;
+  }
+  body.high-contrast .card {
+    @apply border-2 border-yellow-300 bg-black text-yellow-300;
+  }
+}
+
+/* Glassmorphism Classes */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.dark .glass {
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded-full;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  @apply bg-slate-700;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-400;
+}
+
+/* Pulse animation for active steps */
+@keyframes borderPulse {
+  0%, 100% { border-color: rgba(255, 153, 51, 0.5); }
+  50% { border-color: rgba(255, 153, 51, 1); }
+}
+
+.active-step-ring {
+  animation: borderPulse 2s infinite;
+}
