@@ -21,6 +21,7 @@ import BookSlot from './pages/BookSlot';
 import MockTest from './pages/MockTest';
 import RtoLocator from './pages/RtoLocator';
 import LicenseVerify from './pages/LicenseVerify';
+import TrackStatus from './pages/TrackStatus';
 import FAQ from './pages/FAQ';
 import Grievances from './pages/Grievances';
 import OfficerDashboard from './pages/OfficerDashboard';
@@ -71,6 +72,7 @@ const App: React.FC = () => {
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
               <Route path="/rto-locator" element={<RtoLocator />} />
+              <Route path="/track-status" element={<TrackStatus />} />
               <Route path="/verify-license" element={<LicenseVerify />} />
               <Route path="/faq" element={<FAQ />} />
 

@@ -33,17 +33,26 @@
 
 /* Glassmorphism Classes */
 .glass {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.8);
 }
 
 .dark .glass {
-  background: rgba(15, 23, 42, 0.6);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Civic accents & subtle card elevation */
+.civic-card {
+  @apply bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl shadow-sm transition-all duration-200;
+}
+
+.civic-card:hover {
+  @apply border-slate-300 dark:border-slate-700 shadow-md;
 }
 
 /* Custom Scrollbars */
@@ -57,23 +66,20 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-slate-300 rounded-full;
-}
-
-.dark ::-webkit-scrollbar-thumb {
-  @apply bg-slate-700;
+  @apply bg-slate-300 dark:bg-slate-700 rounded-full;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  @apply bg-slate-400;
+  @apply bg-slate-400 dark:bg-slate-600;
 }
 
 /* Pulse animation for active steps */
 @keyframes borderPulse {
-  0%, 100% { border-color: rgba(255, 153, 51, 0.5); }
-  50% { border-color: rgba(255, 153, 51, 1); }
+  0%, 100% { border-color: rgba(255, 153, 51, 0.4); box-shadow: 0 0 0 3px rgba(255, 153, 51, 0.15); }
+  50% { border-color: rgba(255, 153, 51, 1); box-shadow: 0 0 0 5px rgba(255, 153, 51, 0.3); }
 }
 
 .active-step-ring {
-  animation: borderPulse 2s infinite;
+  animation: borderPulse 2.2s infinite ease-in-out;
 }
+
